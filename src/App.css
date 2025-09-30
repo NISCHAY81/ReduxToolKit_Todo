@@ -1,0 +1,150 @@
+:root {
+  --bg: #0f1724;
+  --card: #0b1220;
+  --accent: #7c5cff;
+  --text: #e6eef8;
+  --muted: #97a0b6;
+  --danger: #ff4d4f;
+  --radius: 12px;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: linear-gradient(180deg, #071426 0%, #08112a 100%);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Todo Card */
+.todo-app {
+  background: var(--card);
+  padding: 28px;
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+}
+
+/* Header */
+.todo-app h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 1.5rem;
+}
+
+.todo-app h1 i {
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+/* Input Row */
+.row {
+  margin-bottom: 18px;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+}
+
+#input-box {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+}
+
+#input-box::placeholder {
+  color: var(--muted);
+}
+
+button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* Task List */
+/* Changed from .list-container to #list-container to match your HTML */
+#list-container {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#list-container li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+#list-container li:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Task Text */
+#list-container li p {
+  margin: 0;
+  font-size: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Delete Icon */
+.icon-style {
+  font-size: 1.5rem;
+  color: var(--danger);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.icon-style:hover {
+  color: #e60000;
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .todo-app {
+    padding: 18px;
+  }
+  button {
+    min-width: 70px;
+    padding: 9px 10px;
+    font-size: 0.95rem;
+  }
+  .todo-app h1 {
+    font-size: 1.25rem;
+    gap: 8px;
+  }
+}
